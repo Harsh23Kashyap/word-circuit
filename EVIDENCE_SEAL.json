@@ -1,0 +1,16 @@
+{
+  "PROTOCOL.md": "3cf6ff581e0c27b4b6f403ed97d8ae8719c6c3a19abf93d4188b5c7bc750b68c",
+  "STUDY_INPUTS.json": "3d7bc11a58e506cfd9787249e6a8510166183ea291848cda41044013f1eb5dcb",
+  "requirements.txt": "290ef1bf0df3a81c16ab712b1856d412ad0d689bfa42a4e1b934ba27f6d3e0d6",
+  "SOURCE_PIN.json": "d536bd94244da834e0d3b6abe5b66acc46e79f1c3c99a95b16a369c77adf4a63",
+  "study/run.py": "c52eb15699052366953ccb2f5bcc03b17b919219d6dd86ff4daf5c79fecdb471",
+  "study/check.py": "94e0b2a29330c438849fba91d5c082a160fdff5e8d4e2d5d08b301bb5a13c690",
+  "vendor/lexicon_constraint.py": "47b70ca448c8ebbeacf61f32d9d8879b65cf7e087253f5e93c8a5aed9082ac7f",
+  "vendor/APACHE-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "data/cmudict.dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+  "data/cmudict.phones": "ffb588a5e55684723582c7256e1d2f9fadb130011392d9e59237c76e34c2cfd6",
+  "data/CMUDICT_LICENSE": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a",
+  "results/first/summary.json": "bf51348f9e96a6d92b6269832f7b1c5791fe77af331c4f347cf0e988ba7aa223",
+  "results/first/traces.json": "d1cfa61a02f56125212465b07a1e2e80b12c016bd1eb333e235a4ff21675cf04",
+  "results/first/arrays.npz": "82130a61b1270314cccd52f61e59c429a890855736186ca1b1a1820a2bdbf1fe"
+}
