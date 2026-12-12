@@ -1,0 +1,13 @@
+{
+  "paper": "https://arxiv.org/pdf/2603.14002",
+  "paper_sha256": "465c37c30f5736a5d29bb8f990373a42783ff0babcad8ab75454df243293b836",
+  "source_repository": "https://github.com/ebrahimfeghhi/brainaudio",
+  "head": "90e0ac086d4dee643be154f446a6c374600575d7",
+  "inspected_files": {
+    "README.md": "7b53b7e68643cd6d31c256f7443726023bbfaab14f2f9ef5682aa47a7c3d782f",
+    "pyproject.toml": "1f2ece3d6895623f35920cb6ec2dab4f5e3782590ad3d378474b641779b580f1",
+    "lexicon_constraint.py": "47b70ca448c8ebbeacf61f32d9d8879b65cf7e087253f5e93c8a5aed9082ac7f"
+  },
+  "source_executed": false,
+  "source_license_scope": "Selected lexicon file only explicitly Apache2.0; root unspecified"
+}
