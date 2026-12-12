@@ -1,0 +1,22 @@
+{
+  "candidate_backing_arrays": {
+    "end": 367068,
+    "labels": 367066,
+    "offsets": 1468276,
+    "word_indices": 540664,
+    "word_offsets": 1468276
+  },
+  "checks": {
+    "base_mask_entries": 15049788,
+    "blank_previous_updates": 15049788,
+    "inactive_resets": 367068,
+    "raw_transitions": 15049788,
+    "repeat_updates": 15049788,
+    "trace_frames": 3775,
+    "trace_last_label_mask_entries": 6500550,
+    "trace_word_lookups": 3775
+  },
+  "dense_lookup_used_by_candidate": false,
+  "mismatches": 0,
+  "scope": "CPU compact API validation only, no timing/GPU/decoder/clinical claim"
+}
