@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect a lossless compact lexicon extension related to LightBeam: native-equivalent transitions over CMUdict, with explicit component limits."
+    />
+    <title>Word Circuit · Same decisions, smaller transitions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Public+Sans:wght@400;500;600;700&display=optional"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to saved trace workbench</a>
+    <header>
+      <a class="brand" href="#"
+        >Word Circuit<svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M3 25V7h12v18h14M15 7h14" />
+          <circle cx="3" cy="25" r="3" />
+          <circle cx="29" cy="7" r="3" /></svg
+      ></a>
+      <nav aria-label="Main">
+        <a href="#study">Study notes</a
+        ><a href="https://github.com/Harsh23Kashyap/word-circuit"
+          >Code & evidence</a
+        ><button id="theme">Dark mode</button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="intro">
+            A lexicon-component extension related to Jonathan Kao and
+            colleagues’ LightBeam
+          </p>
+          <h1>Same decisions.<br /><em>Less to store.</em></h1>
+          <p class="lead">
+            A compact breadth-first layout preserved the native lexicon
+            decisions across a full pronunciation dictionary. Its transition
+            arrays used 1.84 MB, compared with 60.20 MB for a 32-bit dense
+            control.
+          </p>
+          <a class="cta" href="#desk"
+            >Follow a saved token path <span aria-hidden="true">↘</span></a
+          >
+          <p class="boundary">
+            Array payload only. No total-RAM, GPU-speed, speech-accuracy or
+            clinical result is established.
+          </p>
+        </div>
+        <div class="opening-chart">
+          <p>Transition payload · decimal MB</p>
+          <div
+            class="bar-scroll"
+            role="region"
+            aria-label="Transition payload chart, horizontally scrollable"
+            tabindex="0"
+          >
+            <svg
+              viewBox="0 0 500 365"
+              role="img"
+              aria-label="Four transition representations: native dense64 120.40 MB, dense32 60.20 MB, CSR32 3.88 MB, compact breadth-first 1.84 MB. Common metadata excluded equally."
+            >
+              <g class="chart-text">
+                <text x="0" y="25">Native dense 64-bit</text>
+                <text x="500" y="25" text-anchor="end">120.40</text>
+                <rect x="0" y="39" width="500" height="27" class="bar dense" />
+                <text x="0" y="112">Dense 32-bit control</text>
+                <text x="500" y="112" text-anchor="end">60.20</text>
+                <rect
+                  x="0"
+                  y="126"
+                  width="250"
+                  height="27"
+                  class="bar control"
+                />
+                <text x="0" y="199">Conventional CSR</text>
+                <text x="500" y="199" text-anchor="end">3.88</text>
+                <rect
+                  x="0"
+                  y="213"
+                  width="16.105"
+                  height="27"
+                  class="bar sparse"
+                />
+                <text x="0" y="286">Compact breadth-first</text>
+                <text x="500" y="286" text-anchor="end">1.84</text>
+                <rect
+                  x="0"
+                  y="300"
+                  width="7.622"
+                  height="27"
+                  class="bar compact"
+                />
+                <text x="0" y="358">
+                  All bars start at zero; one common scale.
+                </text>
+              </g>
+            </svg>
+          </div>
+          <p>
+            135,166 entries · 367,068 states including sink.<br />0 mismatches
+            in the registered component census.
+          </p>
+        </div>
+      </section>
+      <section id="desk" aria-labelledby="desk-title">
+        <div class="section-head">
+          <div>
+            <p class="intro">Saved native-equal traces</p>
+            <h2 id="desk-title">Follow the word circuit.</h2>
+          </div>
+          <div class="actions">
+            <button id="json" disabled>Export review</button
+            ><button id="csv" disabled>Download trace CSV</button>
+          </div>
+        </div>
+        <p id="status" role="status">Loading and checking saved evidence…</p>
+        <button id="retry" hidden>Retry saved evidence</button>
+        <div id="workspace" hidden>
+          <div class="desk-grid">
+            <div
+              class="entry-list"
+              role="group"
+              aria-label="Saved dictionary entries"
+            >
+              <label for="search">Find a saved pronunciation</label
+              ><input
+                id="search"
+                type="search"
+                placeholder="Spelling or phoneme"
+              />
+              <p id="count"></p>
+              <div id="choices"></div>
+              <div class="paging">
+                <button id="prev-page">Previous entries</button
+                ><span id="page"></span
+                ><button id="next-page">Next entries</button>
+              </div>
+              <p class="muted">
+                64 entries selected by a frozen hash rule. The full correctness
+                census uses every dictionary entry.
+              </p>
+            </div>
+            <div class="trace-detail">
+              <h3 id="word"></h3>
+              <p id="pronunciation"></p>
+              <div
+                id="variants"
+                role="group"
+                aria-label="Saved trace variation"
+              ></div>
+              <div class="transport">
+                <button id="back">Previous frame</button
+                ><button id="play">Play saved path</button
+                ><button id="next">Next frame</button
+                ><span id="position"></span>
+              </div>
+              <div
+                class="rail"
+                id="rail"
+                role="region"
+                aria-label="Saved token frames, horizontally scrollable"
+                tabindex="0"
+              ></div>
+              <p id="decision" class="decision"></p>
+              <div
+                class="circuit-wrap"
+                role="region"
+                aria-label="Prefix transition circuit, horizontally scrollable"
+                tabindex="0"
+              >
+                <svg
+                  id="circuit"
+                  viewBox="0 0 760 260"
+                  role="img"
+                  aria-label="Selected native-equal prefix transition"
+                ></svg>
+              </div>
+              <div class="inspection">
+                <div>
+                  <h4>Allowed next tokens</h4>
+                  <div id="valid" class="tokens"></div>
+                  <p class="muted">
+                    Blank and the previous raw label are permitted by the native
+                    API. A permitted repeat holds the prefix.
+                  </p>
+                </div>
+                <div>
+                  <h4>Word alternatives at this state</h4>
+                  <p id="words"></p>
+                  <p class="muted">
+                    Saved native homophone lookup before this frame’s token is
+                    applied.
+                  </p>
+                </div>
+              </div>
+              <label for="note">Review note</label
+              ><textarea
+                id="note"
+                rows="3"
+                placeholder="What would you test next?"
+              ></textarea>
+              <p class="muted">
+                Notes stay in this browser when storage is available. Export
+                includes the complete saved trace.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="study">
+        <h2>What was checked?</h2>
+        <details>
+          <summary>Exact byte accounting</summary>
+          <p>
+            Compact transition arrays use 1,835,342 bytes; the ordinary CSR
+            control uses 3,878,141; dense32 uses 60,199,152; the native dense64
+            table uses 120,398,304. Each representation also needs the same
+            367,068-byte end mask. A normalized word-index payload uses
+            2,008,940 bytes. The two validation-only state mappings use another
+            2,936,544 bytes; they are not required by a standalone compact
+            representation.
+          </p>
+          <p>
+            The experiment retains the native trie and temporary dense
+            comparison arrays while validating. These figures exclude Python
+            objects, allocator overhead, temporary compilation buffers, beam
+            state and language models. They do not measure resident memory or
+            total decoder memory. This adapts a known succinct-trie idea; no new
+            compression-theory claim is made.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Full dictionary, independent checks and reproduction
+          </summary>
+          <p>
+            The input is pinned CMUdict with stress digits removed, all 135,166
+            pronunciation entries retained, 39 phonemes, blank and word
+            boundary. It differs from the paper’s ImagineVille vocabulary. The
+            unchanged native lexicon constructor runs on CPU. All 15,049,788
+            state/token transitions, 632,091,096 mask entries, 30,466,644 update
+            checks and 367,068 homophone-state lookups agree. An independent
+            prefix-tuple oracle reconstructs transitions, payloads, 320 authored
+            traces and exact byte counts.
+          </p>
+          <p>
+            A fresh full run reproduced all three saved output files byte for
+            byte. The trace explorer shows five authored variations for each of
+            64 hash-selected dictionary rows. No patient recordings, speech
+            logits or trained model were used.
+          </p>
+        </details>
+        <details>
+          <summary>Paper and component limits</summary>
+          <p>
+            <a href="https://arxiv.org/abs/2603.14002">LightBeam</a>, by Ebrahim
+            Feghhi, Junlin Hu, Nima Hadidi and Jonathan C. Kao, combines CTC
+            beam search with lexicon constraints, an N-gram model and delayed
+            language-model fusion. This project evaluates its lexicon component
+            only. The paper’s speech and memory results were not reproduced
+            here.
+          </p>
+          <p>
+            The selected native file is pinned and retains its NVIDIA copyright
+            and Apache 2.0 terms.
+            <a href="https://github.com/cmusphinx/cmudict">CMUdict</a> retains
+            its own license. No GPU kernel, full decoder, language-model fusion,
+            timing benchmark, word-error evaluation or clinical test was run.
+            Preserving this API does not prove whole-system equivalence. No
+            affiliation or endorsement is implied.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Harsh Kashyap · A component study with saved decisions and explicit
+      limits. <a href="CMUDICT_LICENSE.txt">CMUdict license</a>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
