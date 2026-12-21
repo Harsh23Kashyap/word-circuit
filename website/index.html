@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f9e8df'/%3E%3Cpath d='M6 25V7h10v18h10M16 7h10' fill='none' stroke='%239a244e' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
     <meta
       name="description"
       content="Inspect a lossless compact lexicon extension related to LightBeam: native-equivalent transitions over CMUdict, with explicit component limits."
@@ -58,50 +62,15 @@
           <div
             class="bar-scroll"
             role="region"
-            aria-label="Transition payload chart, horizontally scrollable"
+            aria-label="Transition-array payload comparison"
             tabindex="0"
           >
             <svg
-              viewBox="0 0 500 365"
+              id="payload"
+              viewBox="0 0 500 316"
               role="img"
-              aria-label="Four transition representations: native dense64 120.40 MB, dense32 60.20 MB, CSR32 3.88 MB, compact breadth-first 1.84 MB. Common metadata excluded equally."
-            >
-              <g class="chart-text">
-                <text x="0" y="25">Native dense 64-bit</text>
-                <text x="500" y="25" text-anchor="end">120.40</text>
-                <rect x="0" y="39" width="500" height="27" class="bar dense" />
-                <text x="0" y="112">Dense 32-bit control</text>
-                <text x="500" y="112" text-anchor="end">60.20</text>
-                <rect
-                  x="0"
-                  y="126"
-                  width="250"
-                  height="27"
-                  class="bar control"
-                />
-                <text x="0" y="199">Conventional CSR</text>
-                <text x="500" y="199" text-anchor="end">3.88</text>
-                <rect
-                  x="0"
-                  y="213"
-                  width="16.105"
-                  height="27"
-                  class="bar sparse"
-                />
-                <text x="0" y="286">Compact breadth-first</text>
-                <text x="500" y="286" text-anchor="end">1.84</text>
-                <rect
-                  x="0"
-                  y="300"
-                  width="7.622"
-                  height="27"
-                  class="bar compact"
-                />
-                <text x="0" y="358">
-                  All bars start at zero; one common scale.
-                </text>
-              </g>
-            </svg>
+              aria-labelledby="payload-title"
+            ></svg>
           </div>
           <p>
             135,166 entries · 367,068 states including sink.<br />0 mismatches
@@ -113,7 +82,7 @@
         <div class="section-head">
           <div>
             <p class="intro">Saved native-equal traces</p>
-            <h2 id="desk-title">Follow the word circuit.</h2>
+            <h2 id="desk-title" tabindex="-1">Follow the word circuit.</h2>
           </div>
           <div class="actions">
             <button id="json" disabled>Export review</button
@@ -135,6 +104,7 @@
                 type="search"
                 placeholder="Spelling or phoneme"
               />
+              <button id="clear-search" hidden>Clear search</button>
               <p id="count"></p>
               <div id="choices"></div>
               <div class="paging">
@@ -148,8 +118,12 @@
               </p>
             </div>
             <div class="trace-detail">
-              <h3 id="word"></h3>
+              <h3 id="word" tabindex="-1"></h3>
               <p id="pronunciation"></p>
+              <p id="selection-context" hidden>
+                <span id="selection-message"></span>
+                <button id="show-selected">Show selected pronunciation</button>
+              </p>
               <div
                 id="variants"
                 role="group"
@@ -172,16 +146,34 @@
               <div
                 class="circuit-wrap"
                 role="region"
-                aria-label="Prefix transition circuit, horizontally scrollable"
+                aria-label="Prefix transition circuit"
                 tabindex="0"
               >
                 <svg
                   id="circuit"
                   viewBox="0 0 760 260"
                   role="img"
-                  aria-label="Selected native-equal prefix transition"
+                  aria-labelledby="circuit-title"
                 ></svg>
               </div>
+              <p id="permission" class="muted"></p>
+              <details>
+                <summary>Read the exact prefix transition</summary>
+                <dl class="transition-values">
+                  <dt>Before state</dt>
+                  <dd id="before-state"></dd>
+                  <dt>Before prefix</dt>
+                  <dd id="before-prefix"></dd>
+                  <dt>Emitted token</dt>
+                  <dd id="emitted-token"></dd>
+                  <dt>After state</dt>
+                  <dd id="after-state"></dd>
+                  <dt>After prefix</dt>
+                  <dd id="after-prefix"></dd>
+                  <dt>Token permitted</dt>
+                  <dd id="allowed"></dd>
+                </dl>
+              </details>
               <div class="inspection">
                 <div>
                   <h4>Allowed next tokens</h4>
@@ -206,6 +198,7 @@
                 rows="3"
                 placeholder="What would you test next?"
               ></textarea>
+              <p id="note-status" class="muted" role="status"></p>
               <p class="muted">
                 Notes stay in this browser when storage is available. Export
                 includes the complete saved trace.
@@ -218,6 +211,63 @@
         <h2>What was checked?</h2>
         <details>
           <summary>Exact byte accounting</summary>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Exact byte accounting"
+          >
+            <table>
+              <caption>
+                Stored array payload, not process memory. Common and
+                validation-only items are reported separately.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Representation or item</th>
+                  <th scope="col">Bytes</th>
+                  <th scope="col">Accounting boundary</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Native dense64</th>
+                  <td>120,398,304</td>
+                  <td>Transition payload</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dense32 control</th>
+                  <td>60,199,152</td>
+                  <td>Transition payload</td>
+                </tr>
+                <tr>
+                  <th scope="row">Conventional CSR</th>
+                  <td>3,878,141</td>
+                  <td>Transition payload</td>
+                </tr>
+                <tr>
+                  <th scope="row">Compact breadth-first</th>
+                  <td>1,835,342</td>
+                  <td>Transition payload</td>
+                </tr>
+                <tr>
+                  <th scope="row">End mask</th>
+                  <td>367,068</td>
+                  <td>Shared by every representation</td>
+                </tr>
+                <tr>
+                  <th scope="row">Normalized word indices</th>
+                  <td>2,008,940</td>
+                  <td>Separately reported word payload</td>
+                </tr>
+                <tr>
+                  <th scope="row">Two state mappings</th>
+                  <td>2,936,544</td>
+                  <td>Validation only</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p>
             Compact transition arrays use 1,835,342 bytes; the ordinary CSR
             control uses 3,878,141; dense32 uses 60,199,152; the native dense64
