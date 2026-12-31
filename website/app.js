@@ -346,7 +346,6 @@ function render() {
   t.frames.forEach((f, i) => {
     const b = document.createElement("button");
     b.id = "frame-" + i;
-    b.setAttribute("aria-label", `Frame ${i + 1}: ${label(data, f.emitted)}`);
     b.setAttribute("aria-pressed", String(i === frame));
     b.textContent = label(data, f.emitted);
     const n = document.createElement("small");
