@@ -625,3 +625,7 @@ caption {
 .trace-detail > details {
   border-bottom: 0;
 }
+
+@media (max-width: 480px) {
+  h1, h2, h3, .eyebrow { overflow-wrap: anywhere; }
+}
